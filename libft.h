@@ -46,6 +46,7 @@ void	*ft_memcpy(void *dst, const void *src, size_t n);
 void	*ft_memdup(const void *src, size_t size);
 void	*ft_memmove(void *dst, const void *src, size_t len);
 size_t	ft_strlcpy(char *dst, const char *src, size_t dstsize);
+size_t	ft_strcpy(char *dst, const char *src);
 size_t	ft_strlcat(char *dst, const char *src, size_t dstsize);
 char	*ft_strchr(const char *s, int c);
 char	*ft_strchr_fn(const char *s, bool fn(char));

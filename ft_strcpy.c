@@ -10,14 +10,18 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_strcpy(char *dest, char *src)
-{
-	int	len;
+#include <stddef.h>
 
-	if (!dest || !src)
-		return (0);
-	len = -1;
-	while (src[++len])
-		dest[len] = src[len];
-	return (len);
+size_t	ft_strlcpy(char *dst, const char *src)
+{
+	size_t	i;
+
+	i = 0;
+	while (src[i])
+	{
+		dst[i] = src[i];
+		i++;
+	}
+	dst[i] = 0;
+	return (i);
 }
