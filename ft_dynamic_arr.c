@@ -136,7 +136,7 @@ int	dyn_arr_resize(void **arr)
 	new_arr_capacity = data_size * new_len;
 	new_header = (t_dyn_header *)malloc(new_arr_capacity + sizeof(t_dyn_header));
 	if (!new_header)
-		return (ft_free(arr), errno);
+		return (errno);
 	memcpy(new_header, old_header, old_arr_capacity + sizeof(t_dyn_header));
 	new_header->len = new_len;
 	new_arr = new_header + 1;
