@@ -45,40 +45,60 @@ void	ft_printf_str(t_printf *restrict const data, const char *str)
 	data->buffer.i = buffer_i;
 }
 
-static void	pattern2(t_printf *restrict const data, const char type)
+static int	pattern2(t_printf *restrict const data)
 {
 	unsigned long long int	nb;
 
-	if (type == 'd' || type == 'i')
+	if (*(data->format) == 'd' || *(data->format) == 'i') {
 		ft_printf_di(data, va_arg(data->arg, int));
-	else if (type == 'f')
+	} else if (*(data->format) == 'f') {
 		ft_printf_f(data);
-	else if (type == 'u' || type == 'X' || type == 'x')
-	{
+	} else if (*(data->format) == 'u' || *(data->format) == 'X' || *(data->format) == 'x') {
 		nb = va_arg(data->arg, unsigned);
-		if (type == 'u')
+		if (*(data->format) == 'u')
 			ft_printf_unsigned(data, "0123456789", 10, nb);
-		else if (type == 'X')
+		else if (*(data->format) == 'X')
 			ft_printf_unsigned(data, "0123456789ABCDEF", 16, nb);
 		else
 			ft_printf_unsigned(data, "0123456789abcdef", 16, nb);
-	}
-	else if (type == 'c')
+	} else if (*(data->format) == 'l') {
+		if (data->format[1] == 'u') {
+			ft_printf_unsigned(data, "0123456789", 10, va_arg(data->arg, long unsigned));
+		} else if (data->format[1] == 'd' || data->format[1] == 'i') {
+			ft_printf_di(data, va_arg(data->arg, long int));
+		} else if (data->format[1] == 'l') {
+			if (data->format[2] == 'u') {
+				ft_printf_unsigned(data, "0123456789", 10, va_arg(data->arg, long long unsigned));
+			} else if (data->format[2] == 'i' || data->format[2] == 'd') {
+				ft_printf_di(data, va_arg(data->arg, long long int));
+			} else {
+				data->return_val= -1;
+				return 2;
+			}
+			return 3;
+		} else {
+			data->return_val = -1;
+			return 1;
+		}
+		return 2;
+	} else if (*(data->format) == 'c') {
 		data->buffer.buffer[data->buffer.i++] = va_arg(data->arg, int);
-	else if (type == '%')
+	} else if (*(data->format) == '%') {
 		data->buffer.buffer[data->buffer.i++] = '%';
-	else
+	} else {
 		data->return_val = -1;
+	}
+	return 1;
 }
 
 //assumes data->format[0] to be the format specifier after a '%'
 //assumes atleast 1 space in the output buffer
-void	pattern(t_printf *restrict const data, const char type)
+int	pattern(t_printf *restrict const data)
 {
 	const char				*str;
 	unsigned long long int	nb;
 
-	if (type == 's')
+	if (*(data->format) == 's')
 	{
 		str = va_arg(data->arg, char *);
 		if (!str)
@@ -86,7 +106,7 @@ void	pattern(t_printf *restrict const data, const char type)
 		else
 			ft_printf_str(data, str);
 	}
-	else if (type == 'p')
+	else if (*(data->format) == 'p')
 	{
 		nb = va_arg(data->arg, unsigned long long);
 		if (!nb)
@@ -98,5 +118,6 @@ void	pattern(t_printf *restrict const data, const char type)
 		}
 	}
 	else
-		pattern2(data, type);
+		return pattern2(data);
+	return 1;
 }

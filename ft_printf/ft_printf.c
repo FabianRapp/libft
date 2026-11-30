@@ -56,7 +56,7 @@ static int	ft_printf_base(t_printf *restrict const data)
 		if (!*data->format)
 			break ;
 		data->format++;
-		pattern(data, *(data->format++));
+		(data->format) += pattern(data);
 		if (data->buffer.i == FT_PRINTF_BUFFER_SIZE)
 		{
 			flush_buffer(data);

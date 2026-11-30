@@ -49,7 +49,7 @@ void	ft_printf_unsigned(t_printf *restrict const data,
 	}
 }
 
-void	ft_printf_di(t_printf *restrict const data, int nb)
+void	ft_printf_di(t_printf *restrict const data, long long nb)
 {
 	if (nb == INT_MIN)
 		return (ft_printf_str(data, "-2147483648"));
@@ -58,7 +58,7 @@ void	ft_printf_di(t_printf *restrict const data, int nb)
 		data->buffer.buffer[data->buffer.i++] = '-';
 		nb *= -1;
 	}
-	ft_printf_unsigned(data, "0123456789", 10, (unsigned)nb);
+	ft_printf_unsigned(data, "0123456789", 10, (unsigned long long)nb);
 }
 
 static double	f_handle_integer_part(double f, t_printf *restrict const data)
