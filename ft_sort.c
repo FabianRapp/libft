@@ -70,7 +70,7 @@ static	void	q_sort(size_t data_size, uint8_t *begin, uint8_t *end,
 	}
 	swap(i, pivot, data_size);//swap pivot to it's place
 	pivot = i;
-	if (pivot > ((uint8_t *)NULL) + data_size) {//underflow prevention
+	if ((uintptr_t)pivot > ((uintptr_t)NULL) + data_size) {//underflow prevention
 		q_sort(data_size, begin, pivot - data_size, cmp);
 	}
 	q_sort(data_size, pivot + data_size, end, cmp);

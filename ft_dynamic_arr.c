@@ -97,7 +97,7 @@ void	*dyn_arr_init2(int argc, ...) {
 	arr = (t_dyn_header *)malloc(arr_size + sizeof(t_dyn_header));
 	if (!arr)
 		return (NULL);
-	bzero(arr, arr_size + sizeof(t_dyn_header));
+	ft_bzero(arr, arr_size + sizeof(t_dyn_header));
 	arr->len = init_len;
 	arr->size = data_size;
 	arr->destructor = destructor;
@@ -140,7 +140,7 @@ int	dyn_arr_resize(void **arr)
 	memcpy(new_header, old_header, old_arr_capacity + sizeof(t_dyn_header));
 	new_header->len = new_len;
 	new_arr = new_header + 1;
-	bzero((uint8_t *)new_arr + old_arr_capacity, new_arr_capacity - old_arr_capacity);
+	ft_bzero((uint8_t *)new_arr + old_arr_capacity, new_arr_capacity - old_arr_capacity);
 	free(old_header);
 	*arr = new_arr;
 	return (0);
@@ -223,7 +223,7 @@ int	main(void)
 		dyn_arr_free((void **)&arr);
 
 		arr = dyn_arr_init(2, 0);
-		bzero(cmp, sizeof cmp);
+		ft_bzero(cmp, sizeof cmp);
 		for (unsigned i = sizeof cmp / sizeof cmp[0] / 2; i < sizeof cmp / sizeof cmp[0]; i++){
 			cmp[i] = i;
 			dyn_arr_add_save((void **)(&arr), &i, i);
@@ -302,7 +302,7 @@ int	main(void)
 		int		cmp[200];
 	
 		int **arr = dyn_arr_init2(3, sizeof(int*), 0, wrap_free);
-		bzero(cmp, sizeof cmp);
+		ft_bzero(cmp, sizeof cmp);
 		unsigned start_i =  sizeof cmp / sizeof cmp[0] / 2;
 		for (unsigned i = start_i; i < sizeof cmp / sizeof cmp[0]; i++){
 			cmp[i] = i;

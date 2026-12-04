@@ -1,4 +1,5 @@
 #include "libft.h"
+#include <sys/time.h>
 
 struct timeval	add_timeval(struct timeval a, struct timeval b) {
 	a.tv_sec += b.tv_sec;
