@@ -14,7 +14,8 @@
 # define FT_PRINTF_H
 
 # ifndef FT_PRINTF_BUFFER_SIZE
-#  define FT_PRINTF_BUFFER_SIZE 128
+#  define FT_PRINTF_BUFFER_SIZE 64000
+//#  define FT_PRINTF_BUFFER_SIZE 128
 # endif //FT_PRINTF_BUFFER_SIZE
 
 # include <stddef.h>
