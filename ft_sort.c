@@ -36,17 +36,17 @@ static inline void	swap(void *location1, void *location2, size_t data_size)
 	}
 
 	while (data_size >= 16) {
-		memmove(tmp, a, 16);
-		memmove(a, b, 16);
-		memmove(b, tmp, 16);
+		ft_memmove(tmp, a, 16);
+		ft_memmove(a, b, 16);
+		ft_memmove(b, tmp, 16);
 		a += 16;
 		b += 16;
 		data_size -= 16;
 	}
 	if (data_size) {
-		memmove(tmp, a, data_size);
-		memmove(a, b, data_size);
-		memmove(b, tmp, data_size);
+		ft_memmove(tmp, a, data_size);
+		ft_memmove(a, b, data_size);
+		ft_memmove(b, tmp, data_size);
 	}
 }
 
