@@ -36,12 +36,19 @@ int	ft_strncmp(const char *s1, const char *s2, size_t n)
 
 int	ft_strcmp(const char *s1, const char *s2)
 {
-	while (*s1)
+	const unsigned char	*str1;
+	const unsigned char	*str2;
+
+	if (!s1 && s2)
+		return (*s2);
+	if (!s2 && s1)
+		return (*s1);
+	str1 = (const unsigned char *)s1;
+	str2 = (const unsigned char *)s2;
+	while (*str1 && *str2 && !(*str1 - *str2))
 	{
-		if (*s1 != *s2)
-			return (*s1 - *s2);
-		s1++;
-		s2++;
+		str1++;
+		str2++;
 	}
-	return (*s1 - *s2);
+	return (*str1 - *str2);
 }
